@@ -1,0 +1,30 @@
+export const colors = {
+  bg: '#0A0A0A',
+  surface: '#111111',
+  raised: '#181818',
+  border: '#222222',
+  strong: '#2E2E2E',
+  text: '#F3F1EC',
+  text2: '#A6A29B',
+  muted: '#8E8A83',
+  faint: '#6E6B66',
+  accent: '#E84125',
+  accentPressed: '#B8341D',
+  accentTint: '#1A0E0B',
+  accentLine: '#4D2318',
+  accentText: '#FF5A3C',
+  onAccent: '#0E0E0E',
+  success: '#4FD69C',
+  successBg: '#0E1A15',
+  successLine: '#1E4434',
+  warning: '#E3B341',
+  warningBg: '#1A160C',
+  warningLine: '#4A3C1A',
+  danger: '#FF7A6B',
+  dangerBg: '#1C100E',
+  dangerLine: '#4D2620',
+  disabledBg: '#161616',
+}
+
+// Registered on Android by the expo-font plugin with 400 to 700, so fontWeight picks the right file.
+export const fontFamily = 'Archivo'

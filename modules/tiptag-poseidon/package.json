@@ -1,0 +1,6 @@
+{
+  "name": "tiptag-poseidon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native Poseidon hash for the private balance."
+}
