@@ -22,7 +22,7 @@
         }
       ],
       "package": "run.rings.tiptag",
-      "versionCode": 4,
+      "versionCode": 5,
       "predictiveBackGestureEnabled": false
     },
     "backgroundColor": "#0A0A0A",
@@ -100,7 +100,7 @@
     "scheme": "tiptag",
     "slug": "tiptag",
     "userInterfaceStyle": "dark",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"

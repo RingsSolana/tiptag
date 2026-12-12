@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer'
+import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 
 import { homeBody, privacyBody, termsBody } from './pages.mjs'
@@ -19,6 +20,8 @@ const PUBLIC_URL = (process.env.PUBLIC_URL ?? 'https://rings.run/tiptag').replac
 const APK_URL = process.env.TIPTAG_APK_URL ?? ''
 // SHA-256 of the release signing certificate, for Android App Links. Comma-separated if there are several.
 const CERT_SHA256 = process.env.ANDROID_CERT_SHA256 ?? ''
+// The app's wallet identity points here for its icon.
+const ICON = readFileSync(new URL('./icon.png', import.meta.url))
 
 const RPC_METHODS = new Set([
   'getAccountInfo',
@@ -326,6 +329,10 @@ createServer(async (req, res) => {
       if (kind === 'terms') return sendPage(res, 200, 'Terms of use · Tip Tag', termsBody, { wide: true, listed: true })
       if (kind === 'privacy')
         return sendPage(res, 200, 'Privacy policy · Tip Tag', privacyBody, { wide: true, listed: true })
+      if (kind === 'icon.png') {
+        res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' })
+        return res.end(ICON)
+      }
     }
 
     if (kind === '.well-known' && net === 'assetlinks.json' && readOnly) return assetLinks(res)
