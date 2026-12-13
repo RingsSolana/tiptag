@@ -13,6 +13,8 @@ import { formatError } from '@/features/wallet/util/format-error'
 
 // Room for the network fee when the deposit itself is paid in SOL.
 const SOL_FEE_BUFFER = 20_000n
+// Solana won't leave a wallet holding less than this (rent for an empty account).
+const WALLET_MINIMUM = 890_880n
 
 // What paying a fiat amount into a private address takes from the connected wallet, in the token picked.
 export function useDepositPlan({
@@ -66,8 +68,8 @@ export function useDepositPlan({
     !!tokens.data &&
     needed !== null &&
     (token.mint === SOL_MINT
-      ? needed + SOL_FEE_BUFFER > sol
-      : needed > token.amount || (plan?.float ?? 0n) + SOL_FEE_BUFFER > sol)
+      ? needed + SOL_FEE_BUFFER + WALLET_MINIMUM > sol
+      : needed > token.amount || (plan?.float ?? 0n) + SOL_FEE_BUFFER + WALLET_MINIMUM > sol)
 
   return { isShort, list, plan, planError, priceError, quote, token }
 }

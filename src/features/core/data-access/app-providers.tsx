@@ -8,6 +8,7 @@ import type { PropsWithChildren, ReactNode } from 'react'
 import { colors } from '@/components/theme'
 import { ClusterProvider, useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { createClusterProps } from '@/features/cluster/data-access/create-cluster-props'
+import { walletCache } from '@/features/wallet/data-access/wallet-session'
 
 // Wallets show this on the connect sheet; some show the uri's host rather than the name.
 const identity: AppIdentity = { name: 'Tip Tag', uri: 'https://tiptag.rings.run', icon: 'icon.png' }
@@ -30,7 +31,7 @@ function AppWalletProviders({ children }: PropsWithChildren) {
   const { cluster } = useAppCluster()
 
   return (
-    <MobileWalletProvider cluster={cluster} identity={identity}>
+    <MobileWalletProvider cache={walletCache} cluster={cluster} identity={identity}>
       {children}
       <StatusBar style="light" />
     </MobileWalletProvider>

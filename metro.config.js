@@ -27,10 +27,19 @@ const aliases = {
   buffer: '@craftzdog/react-native-buffer',
   crypto: 'react-native-quick-crypto',
 }
-// Faster drop-ins. They import the originals, so don't redirect their own imports.
+// Drop-ins that wrap the originals: faster codecs, and wallet sessions that stay with one wallet.
+// They import the originals, so don't redirect their own imports.
 const standIns = {
   '@noble/curves/ed25519.js': path.join(__dirname, 'shims', 'noble-ed25519.js'),
   '@solana/codecs-strings': path.join(__dirname, 'shims', 'solana-codecs-strings.js'),
+  '@solana-mobile/mobile-wallet-adapter-protocol-kit': path.join(
+    __dirname,
+    'src',
+    'features',
+    'wallet',
+    'data-access',
+    'wallet-session.ts',
+  ),
 }
 // poseidon-lite doesn't export its constants; the hasher shim needs them.
 const poseidonTables = path.join(path.dirname(require.resolve('poseidon-lite')), 'constants')
